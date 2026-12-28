@@ -1,0 +1,935 @@
+/* ------------------------------------------------------------------ */
+/* Zero-gravity highland scene                                         */
+/* ------------------------------------------------------------------ */
+
+.zg-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #7fb9e8;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ------------------------------- Sky ------------------------------ */
+
+.zg-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 76% 22%, rgba(255, 241, 198, 0.72) 0%, rgba(255, 226, 164, 0.34) 36%, rgba(255, 226, 164, 0) 72%),
+    linear-gradient(180deg, #1f63a8 0%, #3f8bc9 20%, #79b8e4 43%, #b7dcf0 62%, #f4e5c7 82%, #f6d4a6 100%);
+}
+
+.zg-sun-wrap {
+  position: absolute;
+  right: 7.5%;
+  top: 5.5%;
+  z-index: 0;
+  width: clamp(170px, 21vw, 310px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.zg-sun {
+  position: absolute;
+  inset: 27%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 42% 38%, #fffef4 0%, #fff5cf 34%, #ffdc8a 66%, #ffc368 100%);
+  box-shadow:
+    0 0 46px 18px rgba(255, 234, 173, 0.85),
+    0 0 120px 54px rgba(255, 205, 130, 0.5);
+  filter: blur(0.6px);
+  animation: zg-sun-breathe 9s ease-in-out infinite alternate;
+}
+
+.zg-sun-rays {
+  position: absolute;
+  inset: -22%;
+  border-radius: 999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 242, 200, 0.2) 0deg 5deg,
+    rgba(255, 242, 200, 0) 5deg 19deg
+  );
+  -webkit-mask-image: radial-gradient(circle at center, transparent 0 24%, rgba(0, 0, 0, 0.85) 40%, transparent 74%);
+  mask-image: radial-gradient(circle at center, transparent 0 24%, rgba(0, 0, 0, 0.85) 40%, transparent 74%);
+  animation: zg-sun-turn 90s linear infinite;
+  opacity: 0.75;
+}
+
+/* ----------------------------- Clouds ----------------------------- */
+
+.zg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zg-layer--clouds {
+  z-index: 1;
+  transform: translate3d(0px, 0px, 0) scale(1.04);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zg-cloud {
+  position: absolute;
+  left: var(--zg-left);
+  top: var(--zg-top);
+  width: var(--zg-w, 260px);
+  height: calc(var(--zg-w, 260px) * 0.26);
+  opacity: var(--zg-op, 0.8);
+  filter: blur(10px);
+  animation: zg-cloud-drift var(--zg-dur, 48s) ease-in-out infinite alternate;
+  animation-delay: var(--zg-delay, 0s);
+  will-change: transform;
+}
+
+.zg-cloud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(233, 243, 255, 0.52) 100%);
+  box-shadow:
+    calc(var(--zg-w, 260px) * 0.34) calc(var(--zg-w, 260px) * -0.15) 0 calc(var(--zg-w, 260px) * 0.02) rgba(255, 255, 255, 0.72),
+    calc(var(--zg-w, 260px) * 0.62) calc(var(--zg-w, 260px) * -0.05) 0 calc(var(--zg-w, 260px) * -0.02) rgba(255, 247, 236, 0.6),
+    calc(var(--zg-w, 260px) * -0.22) calc(var(--zg-w, 260px) * 0.03) 0 calc(var(--zg-w, 260px) * -0.06) rgba(255, 255, 255, 0.55);
+}
+
+.zg-cloud--one {
+  --zg-left: 3%;
+  --zg-top: 15%;
+  --zg-w: 270px;
+  --zg-op: 0.82;
+  --zg-dur: 54s;
+}
+
+.zg-cloud--two {
+  --zg-left: 45%;
+  --zg-top: 9%;
+  --zg-w: 330px;
+  --zg-op: 0.55;
+  --zg-dur: 66s;
+  --zg-delay: -18s;
+}
+
+.zg-cloud--three {
+  --zg-left: 23%;
+  --zg-top: 36%;
+  --zg-w: 210px;
+  --zg-op: 0.48;
+  --zg-dur: 48s;
+  --zg-delay: -9s;
+}
+
+.zg-cloud--four {
+  --zg-left: 78%;
+  --zg-top: 31%;
+  --zg-w: 230px;
+  --zg-op: 0.44;
+  --zg-dur: 58s;
+  --zg-delay: -26s;
+}
+
+/* --------------------------- Landscape ---------------------------- */
+
+.zg-land {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0px, 0px, 0) scale(1.02);
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ------------------------------ Birds ----------------------------- */
+
+.zg-layer--birds {
+  z-index: 4;
+  transform: translate3d(0px, 0px, 0);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zg-bird {
+  position: absolute;
+  left: var(--zg-rest, 46%);
+  top: var(--zg-top, 22%);
+  width: var(--zg-w, 54px);
+  opacity: var(--zg-op, 0.9);
+  animation: zg-bird-glide var(--zg-dur, 40s) linear infinite;
+  animation-delay: var(--zg-delay, 0s);
+  will-change: transform;
+}
+
+.zg-bird-bob {
+  display: block;
+  animation: zg-bird-bob var(--zg-bob-dur, 4.4s) ease-in-out infinite alternate;
+  animation-delay: var(--zg-delay, 0s);
+}
+
+.zg-bird-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(9, 32, 52, 0.28));
+}
+
+.zg-bird--one {
+  --zg-rest: 45%;
+  --zg-top: 21%;
+  --zg-w: 58px;
+  --zg-dur: 42s;
+  --zg-delay: -14s;
+  --zg-rise: -26px;
+  --zg-op: 0.88;
+}
+
+.zg-bird--two {
+  --zg-rest: 58%;
+  --zg-top: 28%;
+  --zg-w: 44px;
+  --zg-dur: 35s;
+  --zg-delay: -14s;
+  --zg-rise: -16px;
+  --zg-op: 0.78;
+  --zg-bob-dur: 3.6s;
+}
+
+.zg-bird--three {
+  --zg-rest: 36%;
+  --zg-top: 12%;
+  --zg-w: 36px;
+  --zg-dur: 30s;
+  --zg-delay: -24s;
+  --zg-rise: 12px;
+  --zg-op: 0.58;
+  --zg-bob-dur: 5s;
+}
+
+.zg-wing {
+  transform-box: fill-box;
+  transform-origin: 100% 65%;
+  animation: zg-wing-flap 1.5s ease-in-out infinite;
+}
+
+.zg-wing--right {
+  transform-origin: 0% 65%;
+  animation-delay: -0.04s;
+}
+
+.zg-bird--two .zg-wing {
+  animation-duration: 1.9s;
+}
+
+.zg-bird--three .zg-wing {
+  animation-duration: 1.25s;
+}
+
+/* A distant, slowly drifting flock in V formation */
+.zg-flock {
+  position: absolute;
+  left: 17%;
+  top: 32%;
+  width: clamp(90px, 9vw, 150px);
+  opacity: 0.62;
+  animation: zg-flock-drift 26s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 4px rgba(10, 36, 56, 0.2));
+}
+
+.zg-flock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zg-flock path {
+  animation: zg-flock-flap 2.8s ease-in-out infinite;
+}
+
+/* ----------------------------- Cacti ------------------------------ */
+
+.zg-cacti {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate3d(0px, 0px, 0);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zg-cactus {
+  position: absolute;
+  bottom: var(--zg-bottom, 17%);
+  height: var(--zg-h, 210px);
+  filter: drop-shadow(0 18px 16px rgba(9, 34, 25, 0.32));
+}
+
+.zg-cactus svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.zg-cactus--left {
+  --zg-bottom: 17%;
+  --zg-h: clamp(160px, 25vh, 235px);
+  left: 5.5%;
+}
+
+.zg-cactus--right {
+  --zg-bottom: 15%;
+  --zg-h: clamp(178px, 28vh, 258px);
+  right: 5%;
+}
+
+.zg-cactus--small-left {
+  --zg-bottom: 24%;
+  --zg-h: clamp(88px, 12.5vh, 122px);
+  left: 16.5%;
+  opacity: 0.92;
+}
+
+.zg-cactus--small-right {
+  --zg-bottom: 22%;
+  --zg-h: clamp(78px, 11vh, 110px);
+  right: 19%;
+  opacity: 0.9;
+  transform: scaleX(-1);
+}
+
+/* --------------------------- Grass overlay ------------------------ */
+
+.zg-grass-layer {
+  z-index: 5;
+  bottom: 0;
+  top: auto;
+  height: clamp(150px, 29vh, 285px);
+  left: -2%;
+  right: -2%;
+  transform: translate3d(0px, 0px, 0);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zg-grass-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zg-grass {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: zg-grass-sway 7.5s ease-in-out infinite alternate;
+}
+
+.zg-grass--back {
+  animation-duration: 8.5s;
+  animation-delay: -2s;
+}
+
+.zg-grass--front {
+  animation-duration: 6.2s;
+  animation-delay: -3.4s;
+}
+
+/* ------------------ Markhor & cursor wake stage ------------------- */
+
+.zg-markhor-anchor {
+  position: absolute;
+  left: 52%;
+  top: 46%;
+  z-index: 7;
+  width: clamp(240px, 24vw, 365px);
+  aspect-ratio: 3 / 4;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.zg-markhor-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 250, 224, 0.78) 0%,
+    rgba(255, 228, 156, 0.42) 27%,
+    rgba(255, 214, 132, 0.16) 52%,
+    rgba(255, 214, 132, 0) 72%
+  );
+  filter: blur(8px);
+  animation: zg-halo-breathe 6.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.zg-orbit {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.zg-orbit--one {
+  width: 148%;
+  height: 40%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 26px rgba(255, 238, 188, 0.22);
+  animation: zg-ring-one 9s ease-in-out infinite alternate;
+}
+
+.zg-orbit--two {
+  width: 124%;
+  height: 31%;
+  border: 1px dotted rgba(255, 240, 196, 0.62);
+  animation: zg-ring-two 11s ease-in-out infinite alternate;
+}
+
+.zg-markhor-float {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: zg-markhor-float 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zg-markhor-tilt {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  pointer-events: auto;
+}
+
+.zg-markhor-hit {
+  --zg-rot-x: 0deg;
+  --zg-rot-y: 0deg;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--zg-rot-x)) rotateY(var(--zg-rot-y));
+  transform-style: preserve-3d;
+  transition: transform 240ms ease-out;
+  pointer-events: auto;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.zg-markhor-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 30px 26px rgba(8, 30, 48, 0.36))
+    drop-shadow(0 0 26px rgba(255, 242, 201, 0.34));
+}
+
+/* No rings, borders or box-shadow circles: the wake is purely feathered. */
+.zg-wake-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.zg-wake-blur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1) brightness(1.03);
+  backdrop-filter: blur(10px) saturate(1.1) brightness(1.03);
+  -webkit-mask-image: radial-gradient(
+    circle 140px at 50% 50%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 18%,
+    rgba(0, 0, 0, 0.64) 40%,
+    rgba(0, 0, 0, 0.32) 62%,
+    rgba(0, 0, 0, 0.1) 82%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle 140px at 50% 50%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 18%,
+    rgba(0, 0, 0, 0.64) 40%,
+    rgba(0, 0, 0, 0.32) 62%,
+    rgba(0, 0, 0, 0.1) 82%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  will-change: transform, opacity;
+}
+
+.zg-wake-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Little weightless leaves circling the hero */
+.zg-leaf {
+  position: absolute;
+  width: var(--zg-size, 14px);
+  height: calc(var(--zg-size, 14px) * 0.58);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, var(--zg-color, #c7d96f), #5e9149);
+  opacity: var(--zg-op, 0.9);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.22);
+  animation: zg-leaf-drift var(--zg-dur, 10s) ease-in-out infinite alternate;
+  animation-delay: var(--zg-delay, 0s);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.zg-markhor-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(8, 31, 48, 0.36);
+  padding: 6px 12px;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px -14px rgba(2, 16, 29, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.zg-markhor-hint svg {
+  width: 13px;
+  height: 13px;
+  color: #fde68a;
+}
+
+.zg-markhor-hint__touch {
+  display: none;
+}
+
+.zg-markhor-anchor:has(.zg-markhor-hit:hover) .zg-markhor-hint {
+  opacity: 0;
+  transform: translate(-50%, 4px);
+}
+
+/* ---------------------- Floating dust & finish -------------------- */
+
+.zg-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.zg-mote {
+  position: absolute;
+  left: var(--zg-left);
+  top: var(--zg-top);
+  width: var(--zg-size);
+  height: var(--zg-size);
+  border-radius: 50%;
+  background: var(--zg-color);
+  opacity: 0;
+  filter: blur(var(--zg-blur, 0.3px));
+  box-shadow: 0 0 8px var(--zg-color);
+  animation: zg-mote-rise var(--zg-dur) linear infinite;
+  animation-delay: var(--zg-delay);
+  will-change: transform, opacity;
+}
+
+.zg-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 27, 49, 0.34) 0%, rgba(5, 27, 49, 0.08) 14%, rgba(5, 27, 49, 0) 28%),
+    radial-gradient(ellipse 88% 86% at 50% 48%, rgba(5, 25, 42, 0) 56%, rgba(5, 25, 42, 0.26) 100%);
+}
+
+.zg-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ---------------------------- Keyframes --------------------------- */
+
+@keyframes zg-markhor-float {
+  0%,
+  100% {
+    transform: translate3d(0, 15px, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -19px, 0) rotate(3.2deg);
+  }
+}
+
+@keyframes zg-halo-breathe {
+  0% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes zg-ring-one {
+  0% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) rotate(-17deg) scale(0.97);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(1.03);
+  }
+}
+
+@keyframes zg-ring-two {
+  0% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) rotate(19deg) scale(1.03);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(25deg) scale(0.97);
+  }
+}
+
+@keyframes zg-leaf-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--zg-rot, 0deg));
+  }
+  100% {
+    transform: translate3d(var(--zg-dx, 18px), var(--zg-dy, -24px), 0) rotate(calc(var(--zg-rot, 0deg) + 42deg));
+  }
+}
+
+@keyframes zg-mote-rise {
+  0% {
+    transform: translate3d(0, 26px, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--zg-op, 0.8);
+  }
+  72% {
+    opacity: var(--zg-op, 0.8);
+  }
+  100% {
+    transform: translate3d(var(--zg-drift, 26px), -170px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes zg-cloud-drift {
+  from {
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    transform: translate3d(46px, -10px, 0);
+  }
+}
+
+@keyframes zg-sun-breathe {
+  from {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes zg-sun-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zg-bird-glide {
+  0% {
+    transform: translate3d(-60vw, 8px, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--zg-rise, -18px) / 2), 0);
+  }
+  100% {
+    transform: translate3d(60vw, var(--zg-rise, -18px), 0);
+  }
+}
+
+@keyframes zg-bird-bob {
+  from {
+    transform: translateY(-4px) rotate(-1.4deg);
+  }
+  to {
+    transform: translateY(5px) rotate(1.6deg);
+  }
+}
+
+@keyframes zg-wing-flap {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.46) rotate(-5deg);
+  }
+}
+
+@keyframes zg-flock-drift {
+  from {
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    transform: translate3d(46px, -12px, 0);
+  }
+}
+
+@keyframes zg-flock-flap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes zg-grass-sway {
+  from {
+    transform: skewX(-0.8deg) scaleY(1);
+  }
+  to {
+    transform: skewX(1deg) scaleY(1.018);
+  }
+}
+
+/* --------------------------- Responsive --------------------------- */
+
+@media (max-width: 1023px) {
+  .zg-markhor-anchor {
+    left: 54%;
+    top: 43%;
+    width: clamp(220px, 30vw, 310px);
+  }
+}
+
+@media (max-width: 767px) {
+  .zg-sun-wrap {
+    right: 2%;
+    top: 7%;
+    width: 168px;
+  }
+
+  .zg-cloud--one {
+    --zg-left: -16%;
+    --zg-top: 13%;
+    --zg-w: 220px;
+  }
+
+  .zg-cloud--two {
+    --zg-left: 46%;
+    --zg-top: 8%;
+    --zg-w: 250px;
+    --zg-op: 0.46;
+  }
+
+  .zg-cloud--three {
+    --zg-left: 12%;
+    --zg-top: 38%;
+    --zg-w: 190px;
+    --zg-op: 0.4;
+  }
+
+  .zg-cloud--four {
+    display: none;
+  }
+
+  .zg-markhor-anchor {
+    left: 50%;
+    top: clamp(120px, 28vh, 240px);
+    width: clamp(132px, 36vw, 190px);
+  }
+
+  .zg-markhor-hint {
+    top: calc(100% + 2px);
+    font-size: 9.5px;
+    padding: 5px 10px;
+  }
+
+  .zg-markhor-hint__mouse {
+    display: none;
+  }
+
+  .zg-markhor-hint__touch {
+    display: inline;
+  }
+
+  .zg-cactus--left {
+    --zg-bottom: 25%;
+    --zg-h: 120px;
+    left: -1.5%;
+  }
+
+  .zg-cactus--right {
+    --zg-bottom: 23%;
+    --zg-h: 142px;
+    right: -2%;
+  }
+
+  .zg-cactus--small-left {
+    --zg-bottom: 30%;
+    --zg-h: 70px;
+    left: 14%;
+  }
+
+  .zg-cactus--small-right {
+    display: none;
+  }
+
+  .zg-grass-layer {
+    height: clamp(130px, 22vh, 210px);
+  }
+
+  .zg-bird--one {
+    --zg-rest: 70%;
+    --zg-top: 24%;
+    --zg-w: 44px;
+    --zg-dur: 38s;
+    --zg-delay: -13s;
+  }
+
+  .zg-bird--two {
+    --zg-rest: 26%;
+    --zg-top: 33%;
+    --zg-w: 34px;
+    --zg-dur: 34s;
+    --zg-delay: -13s;
+  }
+
+  .zg-bird--three {
+    --zg-rest: 82%;
+    --zg-top: 15%;
+    --zg-w: 28px;
+    --zg-dur: 32s;
+    --zg-delay: -22s;
+  }
+
+  .zg-flock {
+    left: 10%;
+    top: 36%;
+    width: 86px;
+    opacity: 0.5;
+  }
+}
+
+/* Short phones: shrink the hero so the character and hint clear the card. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .zg-markhor-anchor {
+    top: 24vh;
+    width: clamp(118px, 32vw, 170px);
+  }
+
+  .zg-sun-wrap {
+    right: 0;
+    top: 6%;
+    width: 128px;
+  }
+
+  .zg-flock {
+    left: 6%;
+    top: 31%;
+    width: 72px;
+  }
+}
+
+/* Very short viewports: keep the hero clear of the welcome card. */
+@media (min-width: 768px) and (max-height: 680px) {
+  .zg-markhor-anchor {
+    top: 44%;
+    width: clamp(215px, 21vw, 300px);
+  }
+
+  .zg-sun-wrap {
+    width: 200px;
+  }
+}
+
+/* -------------------------- Reduced motion ------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .zg-scene *,
+  .zg-scene *::before,
+  .zg-scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .zg-layer--clouds,
+  .zg-layer--birds,
+  .zg-land,
+  .zg-cacti,
+  .zg-grass-layer,
+  .zg-markhor-float,
+  .zg-markhor-hit {
+    transform: none !important;
+  }
+
+  .zg-mote {
+    opacity: 0.65;
+  }
+
+  .zg-wake-defs,
+  .zg-wake-blur,
+  .zg-wake-canvas {
+    display: none;
+  }
+
+  .zg-markhor-hint {
+    display: none;
+  }
+}

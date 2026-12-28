@@ -58,41 +58,38 @@ Tenacity Gravity is engineered to run **100% client-side in the browser with zer
 
 ---
 
-##Step-by-Step Installation
+## Step-by-Step Installation
 
 
-###Prerequisites
+### Prerequisites
 
 • Node.js (v18.0.0 or higher)
 • npm (bundled with Node.js) or npx
 
-###Step 1: Clone the Repository
-
+### Step 1: Clone the Repository
 git clone https://github.com
 cd Tenacity-Gravity
-###Step 2: Install Dependencies
 
+### Step 2: Install Dependencies
 npm install
-###Step 3: Run the Development Server
 
+### Step 3: Run the Development Server
 npm run devOpen http://localhost:5173 in your browser to launch the application.
 
-###Step 4: Build & Preview for Production
-
+### Step 4: Build & Preview for Production
 npm run build
 npx vite preview
 Controls & Testing Shortcuts
 
 
-##Action	Desktop Keyboard	Mobile / Touch
-###Jump / Leap
+## Action	Desktop Keyboard	Mobile / Touch
+### Jump / Leap
 	Space, W, or Up Arrow	Tap / Hold Jump button (bottom right)
-###Lean / Duck (Dodge Eagles)
+### Lean / Duck (Dodge Eagles)
 	S or Down Arrow	Hold Lean button (bottom left)
-###Preview 1000m Finale
+### Preview 1000m Finale
 	9 (Developer shortcut)	Tap Preview 1000m in top HUD
 
 
-##License
-
+## License
 This project is open source and available for educational and motivational use.
